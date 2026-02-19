@@ -1,0 +1,191 @@
+:root {
+  /* === COULEURS GAMING FIGMA === */
+  --primary: #8b5cf6;          /* Violet principal Figma */
+  --primary-dark: #7c3aed;     /* Violet foncé hover */
+  --primary-light: #a78bfa;    /* Violet clair */
+  --secondary: #ec4899;        /* Rose/magenta accent Figma */
+  --secondary-dark: #db2777;   /* Rose foncé */
+  
+  /* === COULEURS ÉTAT (conservées mais adaptées) === */
+  --success: #10b981;          /* Vert gaming */
+  --danger: #ef4444;           /* Rouge gaming */
+  --warning: #f59e0b;          /* Orange gaming */
+  --info: #3b82f6;            /* Bleu gaming */
+  
+  /* === BACKGROUNDS DARK GAMING === */
+  --bg-dark: #1a1d29;          /* Background principal Figma */
+  --bg-secondary: #2a2d3e;     /* Cards/containers Figma */
+  --bg-tertiary: #363945;      /* Éléments secondaires */
+  --bg-input: #3f3f46;         /* Inputs background */
+  --bg-hover: #4b5563;         /* Hover states */
+  
+  /* === BACKGROUNDS ÉTAT (gaming style) === */
+  --bg-success: rgba(16, 185, 129, 0.1);    /* Vert transparent */
+  --bg-danger: rgba(239, 68, 68, 0.1);      /* Rouge transparent */
+  --bg-warning: rgba(245, 158, 11, 0.1);    /* Orange transparent */
+  --bg-info: rgba(59, 130, 246, 0.1);       /* Bleu transparent */
+  
+  /* === COULEURS DE BORDURE GAMING === */
+  --border-primary: rgba(139, 92, 246, 0.3);     /* Violet transparent */
+  --border-secondary: rgba(236, 72, 153, 0.3);   /* Rose transparent */
+  --border-dark: rgba(255, 255, 255, 0.1);       /* Bordures subtiles */
+  --border-input: rgba(255, 255, 255, 0.2);      /* Bordures inputs */
+  --border-success: rgba(16, 185, 129, 0.3);
+  --border-danger: rgba(239, 68, 68, 0.3);
+  --border-warning: rgba(245, 158, 11, 0.3);
+  --border-info: rgba(59, 130, 246, 0.3);
+  
+  /* === TEXTES DARK MODE === */
+  --text-primary: #f8fafc;     /* Blanc principal */
+  --text-secondary: #cbd5e1;   /* Gris clair */
+  --text-tertiary: #94a3b8;    /* Gris moyen */
+  --text-muted: #64748b;       /* Gris foncé/labels */
+  --text-inverse: #1e293b;     /* Noir pour backgrounds clairs */
+  
+  /* === TEXTES ÉTAT (contrastes corrects) === */
+  --text-success: #10b981;     /* Vert */
+  --text-danger: #ef4444;      /* Rouge */
+  --text-warning: #f59e0b;     /* Orange */
+  --text-info: #3b82f6;        /* Bleu */
+  
+  /* === ESPACEMENTS (conservés) === */
+  --spacing-xs: 0.5rem;        /* 8px */
+  --spacing-sm: 1rem;          /* 16px */
+  --spacing-md: 1.5rem;        /* 24px */
+  --spacing-lg: 2rem;          /* 32px */
+  --spacing-xl: 3rem;          /* 48px */
+  --spacing-xxl: 4rem;         /* 64px */
+  
+  /* === BORDURES GAMING === */
+  --border-radius: 12px;       /* Plus arrondi Figma */
+  --border-radius-sm: 8px;     /* Petits éléments */
+  --border-radius-lg: 16px;    /* Grandes cards */
+  --border-radius-xl: 20px;    /* Éléments hero */
+  
+  /* === OMBRES GAMING === */
+  --shadow-gaming: 0 25px 50px rgba(0, 0, 0, 0.5);              /* Ombre principale Figma */
+  --shadow-card: 0 15px 35px rgba(139, 92, 246, 0.2);           /* Ombre card violette */
+  --shadow-hover: 0 20px 40px rgba(139, 92, 246, 0.3);          /* Ombre hover */
+  --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.5);              /* Glow effect */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);                    /* Petite ombre */
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.4);                   /* Ombre moyenne */
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.5);                  /* Grande ombre */
+  
+  /* === ANIMATIONS (améliorées) === */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);       /* Rapide et fluide */
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);      /* Normal et fluide */
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);        /* Lent et fluide */
+  --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Effet bounce */
+  
+  /* === GRADIENTS GAMING === */
+  --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  --gradient-secondary: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+  --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --gradient-dark: linear-gradient(135deg, #1a1d29 0%, #2a2d3e 100%);
+  --gradient-hero: linear-gradient(135deg, #1a1d29 0%, #2a2d3e 50%, #363945 100%);
+  
+  /* === BREAKPOINTS RESPONSIVE === */
+  --breakpoint-sm: 576px;      /* Mobile landscape */
+  --breakpoint-md: 768px;      /* Tablet */
+  --breakpoint-lg: 992px;      /* Desktop */
+  --breakpoint-xl: 1200px;     /* Large desktop */
+  --breakpoint-xxl: 1400px;    /* Extra large */
+  
+  /* === TYPOGRAPHIE GAMING === */
+  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-gaming: 'Orbitron', 'Rajdhani', monospace; /* Pour titres gaming */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  
+  /* === Z-INDEX LAYERS === */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+  
+  /* === VARIABLES SPÉCIALES GAMING === */
+  --content-width: 1200px;     /* Largeur max contenu */
+  --sidebar-width: 280px;      /* Largeur sidebar */
+  --header-height: 80px;       /* Hauteur header */
+  --footer-height: 320px;      /* Hauteur footer */
+  
+  /* === COULEURS ACCENT SUPPLÉMENTAIRES === */
+  --accent-cyan: #06b6d4;      /* Cyan gaming */
+  --accent-emerald: #10b981;   /* Emerald */
+  --accent-amber: #f59e0b;     /* Amber */
+  --accent-rose: #f43f5e;      /* Rose */
+  --accent-purple: #a855f7;    /* Purple */
+}
+
+/* === DARK MODE PAR DÉFAUT === */
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+/* === SÉLECTION TEXTE PERSONNALISÉE === */
+::selection {
+  background-color: var(--primary);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* === SCROLLBAR GAMING === */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* === HEADER DARK GAMING === */
+.header,
+.navbar,
+nav,
+.main-header {
+  background: var(--bg-dark) !important;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.header .navbar-brand,
+.header .nav-link,
+.header a {
+  color: var(--text-primary) !important;
+}
+
+.header .nav-link:hover {
+  color: var(--primary) !important;
+}
+
+/* Boutons header */
+.header .btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+.header .btn:hover {
+  background: var(--primary-dark);
+}

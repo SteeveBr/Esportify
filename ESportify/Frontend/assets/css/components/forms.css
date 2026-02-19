@@ -1,0 +1,702 @@
+/* === SYSTÈME DE FORMULAIRES === */
+
+/* Conteneurs de formulaires */
+.inscription-form-container,
+.auth-container,
+.contact-form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 3rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.auth-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e1e8ed;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: 15px 15px 0 0;
+}
+
+/* Formulaires multi-étapes */
+.form-steps {
+  position: relative;
+}
+
+.form-step {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.form-step.active {
+  display: block;
+}
+
+.form-step h3 {
+  color: var(--primary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+/* Groups de formulaire */
+.form-group {
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  color: var(--text-primary);          /* Blanc comme Figma */
+  font-weight: var(--font-weight-medium);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-sm);
+  transition: color var(--transition-fast);
+}
+
+.form-group label.required::after {
+  content: ' *';
+  color: var(--danger);
+  font-weight: var(--font-weight-bold);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--bg-input);         /* Gris foncé Figma */
+  border: 2px solid transparent;
+  color: var(--text-primary);          /* Texte blanc */
+  border-radius: var(--border-radius-sm);
+  padding: 0.875rem var(--spacing-md);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all var(--transition-normal);
+  outline: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* === PLACEHOLDERS FIGMA === */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-muted);            /* Gris comme Figma */
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* === FOCUS STATES FIGMA === */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);        /* Violet focus */
+  background: var(--bg-secondary);     /* Légèrement plus clair */
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2), 
+              0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+/* === ÉTATS DE VALIDATION === */
+.form-group input.is-valid,
+.form-group select.is-valid,
+.form-group textarea.is-valid {
+  border-color: var(--success);
+  background: var(--bg-secondary);
+}
+
+.form-group input.is-invalid,
+.form-group select.is-invalid,
+.form-group textarea.is-invalid {
+  border-color: var(--danger);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+/* === MESSAGES DE VALIDATION === */
+.invalid-feedback,
+.valid-feedback {
+  display: block;
+  font-size: 0.875rem;
+  margin-top: var(--spacing-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.invalid-feedback {
+  color: var(--text-danger);
+}
+
+.valid-feedback {
+  color: var(--text-success);
+}
+
+/* === GROUPES DE CHAMPS (2 colonnes) === */
+.form-row {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* === CHAMPS SPÉCIAUX === */
+.form-group input[type="email"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%236b7280' viewBox='0 0 20 20'%3E%3Cpath d='M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z'/%3E%3Cpath d='M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 45px;
+}
+
+.form-group input[type="password"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%236b7280' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 45px;
+}
+
+.form-group input[type="tel"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%236b7280' viewBox='0 0 20 20'%3E%3Cpath d='M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 45px;
+}
+
+.form-group input[type="date"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%236b7280' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 45px;
+}
+
+/* === TEXT AREA === */
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* === SELECT CUSTOM === */
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%236b7280' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 45px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.form-group select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: var(--spacing-sm);
+}
+
+/* === BOUTONS GAMING FIGMA === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: 0.875rem var(--spacing-lg);
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-sm);
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  min-height: 50px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* === BOUTON PRINCIPAL FIGMA === */
+.btn-primary {
+  background: var(--gradient-primary);  /* Gradient violet Figma */
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+/* === BOUTON SUCCESS FIGMA (Créer mon compte) === */
+.btn-success {
+  background: var(--gradient-success);  /* Gradient vert */
+  color: white;
+  border-color: var(--success);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  font-size: 1.1rem;
+  padding: 1rem var(--spacing-xl);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+/* === BOUTON SECONDAIRE === */
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border-color: var(--border-input);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--primary);
+}
+
+/* === BOUTONS LARGEUR COMPLÈTE === */
+.btn-block {
+  width: 100%;
+}
+
+/* === CONTENEUR D'ACTIONS CENTRÉ === */
+.form-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--spacing-lg);
+}
+
+.form-actions .btn-full {
+  margin: 0;
+}
+
+/* === BOUTONS NAVIGATION ÉTAPES === */
+.form-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-xl);
+  gap: var(--spacing-md);
+}
+
+/* Bouton précédent à gauche */
+.form-navigation .btn-secondary {
+  order: 1;
+  margin-right: auto;
+}
+
+/* Boutons suivant/créer à droite */
+.form-navigation .btn-primary,
+.form-navigation .btn-success {
+  order: 2;
+  margin-left: auto;
+}
+
+/* Styles spécifiques boutons */
+.btn-step-prev,
+.form-navigation .btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border-color: var(--border-input);
+  min-width: 140px;
+}
+
+.btn-step-prev:hover,
+.form-navigation .btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--primary);
+}
+
+.btn-step-next,
+.form-navigation .btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: var(--primary);
+  min-width: 140px;
+}
+
+.btn-step-next:hover,
+.form-navigation .btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+/* Bouton final (Créer mon compte) */
+.form-navigation .btn-success {
+  background: var(--gradient-success);
+  color: white;
+  border-color: var(--success);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-bold);
+  min-width: 180px;
+  padding: 1rem var(--spacing-xl);
+}
+
+.form-navigation .btn-success:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+/* Responsive boutons */
+@media (max-width: 768px) {
+  .form-navigation {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .form-navigation .btn-secondary,
+  .form-navigation .btn-primary,
+  .form-navigation .btn-success {
+    width: 100%;
+    margin: 0;
+    order: unset;
+  }
+  
+  .form-navigation .btn-secondary {
+    order: 1;
+  }
+  
+  .form-navigation .btn-primary,
+  .form-navigation .btn-success {
+    order: 2;
+  }
+}
+
+/* === AIDE ET HINTS === */
+.form-help {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: var(--spacing-xs);
+  line-height: 1.4;
+}
+
+.form-help code {
+  background: var(--bg-tertiary);
+  color: var(--primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* === INDICATEUR FORCE MOT DE PASSE === */
+.password-strength {
+  margin-top: var(--spacing-sm);
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.password-strength-bar {
+  height: 100%;
+  width: 0%;
+  transition: all var(--transition-normal);
+  border-radius: 2px;
+}
+
+.password-strength-bar.weak {
+  width: 25%;
+  background: var(--danger);
+}
+
+.password-strength-bar.medium {
+  width: 50%;
+  background: var(--warning);
+}
+
+.password-strength-bar.strong {
+  width: 75%;
+  background: var(--info);
+}
+
+.password-strength-bar.very-strong {
+  width: 100%;
+  background: var(--success);
+}
+
+/* === LOADING BUTTON === */
+.btn.loading {
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* === RESPONSIVE FORMS === */
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .form-row .form-group {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .step-buttons {
+    flex-direction: column;
+  }
+  
+  .step-buttons .btn {
+    min-width: 100%;
+  }
+  
+  .btn {
+    padding: 1rem var(--spacing-md);
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.75rem var(--spacing-sm);
+    font-size: 16px; /* Évite le zoom iOS */
+  }
+  
+  .btn {
+    padding: 0.875rem var(--spacing-sm);
+  }
+}
+
+/* === ANIMATIONS D'APPARITION === */
+.form-group {
+  animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === FOCUS VISIBLE (accessibility) === */
+.btn:focus-visible,
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.form-group textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* === FILE INPUTS === */
+.form-group input[type="file"] {
+  padding: 0.5rem;
+  background: var(--bg-secondary);
+  border: 2px dashed var(--border-input);
+  cursor: pointer;
+}
+
+.form-group input[type="file"]:hover {
+  border-color: var(--primary);
+  background: var(--bg-tertiary);
+}
+
+.form-group input[type="file"]:focus {
+  border-color: var(--primary);
+  border-style: solid;
+}
+
+/* === OPTIMISATION FLEX FORMULAIRE === */
+.form-row {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  align-items: flex-start;             /* ✅ Aligne le haut des champs */
+}
+
+.form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+  min-width: 0;                        /* ✅ Évite les débordements */
+}
+
+/* === CHAMPS SPÉCIAUX EN FLEX === */
+.password-row {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.password-row .form-group {
+  flex: 1;
+}
+
+/* === RESPONSIVE FLEX === */
+@media (max-width: 768px) {
+  .form-row,
+  .password-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .form-row .form-group,
+  .password-row .form-group {
+    margin-bottom: var(--spacing-lg);
+    flex: none;
+  }
+}
+
+/* === CHECKBOX CUSTOM FIGMA - ÉTAPE 3 === */
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);              /* ✅ Plus d'espace entre checkbox et texte */
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-sm);
+  background: var(--bg-tertiary);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--border-dark);
+}
+
+.form-check input[type="checkbox"] {
+  width: 22px;                         /* ✅ Plus grande checkbox */
+  height: 22px;
+  border: 2px solid var(--border-input);
+  border-radius: var(--border-radius-sm);
+  background: var(--bg-input);
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;                      /* ✅ Empêche réduction */
+  margin-top: 2px;                     /* ✅ Alignement avec première ligne du texte */
+}
+
+.form-check input[type="checkbox"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+.form-check input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.form-check label {
+  color: var(--text-secondary);
+  cursor: pointer;
+  line-height: 1.6;                    /* ✅ Meilleur espacement lignes */
+  font-size: 0.95rem;
+  margin: 0;                           /* ✅ Supprime margin par défaut */
+  flex: 1;                             /* ✅ Prend espace restant */
+}
+
+.form-check label a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-check label a:hover {
+  text-decoration: underline;
+  color: var(--primary-light);
+}
+
+/* === CONTAINER CHECKBOXES ÉTAPE 3 === */
+.form-checkboxes {
+  margin: var(--spacing-xl) 0;
+}
+
+.form-checkboxes .form-check:first-child {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-checkboxes .form-check:last-child {
+  margin-bottom: 0;
+}
+
+/* === RESPONSIVE CHECKBOXES === */
+@media (max-width: 768px) {
+  .form-check {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+  
+  .form-check input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .form-check label {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    max-width: 95%;
+  }
+  
+  .form-check {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  
+  .form-check input[type="checkbox"] {
+    margin-top: 4px;
+  }
+}

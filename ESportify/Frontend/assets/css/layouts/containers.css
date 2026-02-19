@@ -1,0 +1,7 @@
+/* === CONTENEURS DE MISE EN PAGE === */
+.verification-waiting,
+.verification-result {
+  max-width: 600px;
+  margin: var(--spacing-lg) auto;
+  padding: var(--spacing-lg);
+}

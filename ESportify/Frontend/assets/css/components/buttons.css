@@ -1,0 +1,579 @@
+/* === SYSTÈME DE BOUTONS GAMING === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: 0.875rem var(--spacing-lg);
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-sm);
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  font-family: inherit;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  min-height: 50px;
+  outline: none;
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+}
+
+/* === BOUTON PRINCIPAL GAMING === */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* === BOUTON SUCCESS (Créer mon compte) === */
+.btn-success {
+  background: var(--gradient-success);
+  color: white;
+  border-color: var(--success);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  font-size: 1.1rem;
+  padding: 1rem var(--spacing-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.btn-success:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+/* === BOUTON SECONDAIRE === */
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border-color: var(--border-input);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* === BOUTON DANGER === */
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger), #dc2626);
+  color: white;
+  border-color: var(--danger);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+/* === BOUTON WARNING === */
+.btn-warning {
+  background: linear-gradient(135deg, var(--warning), #d97706);
+  color: white;
+  border-color: var(--warning);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+}
+
+/* === BOUTON INFO === */
+.btn-info {
+  background: linear-gradient(135deg, var(--info), #2563eb);
+  color: white;
+  border-color: var(--info);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-info:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+/* === BOUTONS OUTLINE === */
+.btn-outline-primary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.btn-outline-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-input);
+}
+
+.btn-outline-secondary:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--primary);
+}
+
+.btn-outline-success {
+  background: transparent;
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.btn-outline-success:hover {
+  background: var(--success);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* === TAILLES === */
+.btn-sm {
+  padding: 0.5rem var(--spacing-md);
+  font-size: 0.875rem;
+  min-height: 36px;
+}
+
+.btn-lg {
+  padding: 1.25rem var(--spacing-xl);
+  font-size: 1.125rem;
+  min-height: 60px;
+}
+
+.btn-xl {
+  padding: 1.5rem var(--spacing-xxl);
+  font-size: 1.25rem;
+  min-height: 70px;
+  font-weight: var(--font-weight-bold);
+}
+
+/* === LARGEURS === */
+.btn-block {
+  width: 100%;
+}
+
+.btn-auto {
+  width: auto;
+}
+
+/* Bouton pleine largeur centré (pour formulaires) */
+.btn-full {
+  width: 100%;
+  max-width: 400px;
+  margin: var(--spacing-lg) auto 0;
+  display: block;
+}
+
+/* === GROUPES DE BOUTONS === */
+.btn-group {
+  display: inline-flex;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-group .btn {
+  border-radius: 0;
+  border-right-width: 1px;
+  margin-left: -1px;
+}
+
+.btn-group .btn:first-child {
+  border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+  margin-left: 0;
+}
+
+.btn-group .btn:last-child {
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+  border-right-width: 2px;
+}
+
+.btn-group .btn:only-child {
+  border-radius: var(--border-radius-sm);
+  border-right-width: 2px;
+}
+
+/* === BOUTONS AVEC ICÔNES === */
+.btn-icon {
+  padding: 0.875rem;
+  width: 50px;
+  min-width: 50px;
+}
+
+.btn-icon-left {
+  flex-direction: row;
+}
+
+.btn-icon-right {
+  flex-direction: row-reverse;
+}
+
+.btn-icon-only {
+  padding: 0.875rem;
+  min-width: 50px;
+}
+
+/* === BOUTONS SOCIAUX === */
+.btn-discord {
+  background: linear-gradient(135deg, #5865f2, #4752c4);
+  color: white;
+  border-color: #5865f2;
+}
+
+.btn-discord:hover {
+  background: linear-gradient(135deg, #4752c4, #3c45a5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(88, 101, 242, 0.4);
+}
+
+.btn-twitch {
+  background: linear-gradient(135deg, #9146ff, #772ce8);
+  color: white;
+  border-color: #9146ff;
+}
+
+.btn-twitch:hover {
+  background: linear-gradient(135deg, #772ce8, #5c16c5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(145, 70, 255, 0.4);
+}
+
+.btn-youtube {
+  background: linear-gradient(135deg, #ff0000, #cc0000);
+  color: white;
+  border-color: #ff0000;
+}
+
+.btn-youtube:hover {
+  background: linear-gradient(135deg, #cc0000, #990000);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4);
+}
+
+/* === BOUTONS GAMING SPÉCIAUX === */
+.btn-gaming {
+  background: var(--gradient-dark);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gaming::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-gaming:hover::before {
+  left: 100%;
+}
+
+.btn-gaming:hover {
+  color: white;
+  background: var(--primary);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+/* === BOUTON NEON === */
+.btn-neon {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  text-shadow: 0 0 10px var(--primary);
+  box-shadow: 
+    0 0 10px var(--primary),
+    inset 0 0 10px var(--primary);
+}
+
+.btn-neon:hover {
+  background: var(--primary);
+  color: var(--bg-dark);
+  text-shadow: none;
+  box-shadow: 
+    0 0 20px var(--primary),
+    0 0 40px var(--primary),
+    0 0 60px var(--primary);
+  animation: neonPulse 1.5s ease-in-out infinite alternate;
+}
+
+/* === ÉTATS DE CHARGEMENT === */
+.btn.loading {
+  opacity: 0.8;
+  pointer-events: none;
+  position: relative;
+}
+
+.btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.btn.loading .btn-text {
+  opacity: 0;
+}
+
+/* === BOUTONS STEP NAVIGATION === */
+.step-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.step-buttons .btn {
+  flex: 1;
+  min-width: 140px;
+  max-width: 200px;
+}
+
+.step-buttons .btn-step-prev {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border-color: var(--border-input);
+}
+
+.step-buttons .btn-step-next {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* === ANIMATIONS === */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes neonPulse {
+  from {
+    text-shadow: 
+      0 0 10px var(--primary),
+      0 0 20px var(--primary),
+      0 0 30px var(--primary);
+  }
+  to {
+    text-shadow: 
+      0 0 5px var(--primary),
+      0 0 10px var(--primary),
+      0 0 15px var(--primary);
+  }
+}
+
+@keyframes buttonPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* === BOUTON CTA HERO === */
+.btn-cta {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: 1.25rem var(--spacing-xxl);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.8s;
+}
+
+.btn-cta:hover::before {
+  left: 100%;
+}
+
+.btn-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(139, 92, 246, 0.5);
+  animation: buttonPulse 1s infinite;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .btn {
+    padding: 1rem var(--spacing-md);
+    font-size: 0.95rem;
+    min-height: 48px;
+  }
+  
+  .btn-lg {
+    padding: 1.125rem var(--spacing-lg);
+    font-size: 1rem;
+    min-height: 54px;
+  }
+  
+  .btn-xl {
+    padding: 1.25rem var(--spacing-lg);
+    font-size: 1.125rem;
+    min-height: 60px;
+  }
+  
+  .step-buttons {
+    flex-direction: column;
+  }
+  
+  .step-buttons .btn {
+    min-width: 100%;
+    max-width: none;
+  }
+  
+  .btn-group {
+    flex-direction: column;
+  }
+  
+  .btn-group .btn {
+    border-radius: var(--border-radius-sm);
+    border-right-width: 2px;
+    border-bottom-width: 1px;
+    margin-left: 0;
+    margin-top: -1px;
+  }
+  
+  .btn-group .btn:first-child {
+    margin-top: 0;
+  }
+  
+  .btn-group .btn:last-child {
+    border-bottom-width: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 0.875rem var(--spacing-sm);
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+  
+  .btn-cta {
+    padding: 1rem var(--spacing-lg);
+    font-size: 1rem;
+  }
+  
+  .btn-icon {
+    padding: 0.75rem;
+    width: 44px;
+    min-width: 44px;
+  }
+}
+
+/* === ACCESSIBILITÉ === */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  
+  .btn:hover {
+    transform: none;
+    animation: none;
+  }
+  
+  .btn-cta:hover {
+    animation: none;
+  }
+  
+  .btn-neon:hover {
+    animation: none;
+  }
+}
+
+/* === DARK MODE SPÉCIFIQUE === */
+@media (prefers-color-scheme: dark) {
+  .btn-outline-secondary {
+    color: var(--text-primary);
+    border-color: var(--border-dark);
+  }
+  
+  .btn-outline-secondary:hover {
+    background: var(--bg-secondary);
+    border-color: var(--primary);
+  }
+}

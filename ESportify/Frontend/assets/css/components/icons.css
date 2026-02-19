@@ -1,0 +1,20 @@
+/* === SYSTÈME D'ICÔNES === */
+.email-icon,
+.success-icon,
+.error-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.success-icon {
+  color: var(--success);
+}
+
+.error-icon {
+  color: var(--danger);
+}
+
+.email-icon {
+  color: var(--primary);
+}

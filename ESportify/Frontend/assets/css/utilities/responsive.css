@@ -1,0 +1,33 @@
+/* === STYLES RESPONSIVES === */
+
+/* Mobile */
+@media (max-width: 768px) {
+  .verification-waiting,
+  .verification-result {
+    margin: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+  
+  .email-icon,
+  .success-icon,
+  .error-icon {
+    font-size: 3rem;
+  }
+  
+  .btn-large {
+    display: block;
+    width: 100%;
+    margin: var(--spacing-xs) 0;
+  }
+  
+  .verification-steps,
+  .resend-section,
+  .help-section {
+    padding: var(--spacing-sm);
+  }
+  
+  .g-recaptcha {
+    transform: scale(0.85);
+    transform-origin: center;
+  }
+}

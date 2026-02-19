@@ -1,0 +1,31 @@
+/* === SYSTÈME DE LISTES === */
+.steps-list {
+  margin: var(--spacing-sm) 0;
+  padding-left: var(--spacing-md);
+}
+
+.steps-list li {
+  margin: 0.8rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.help-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--spacing-sm) 0;
+}
+
+.help-list li {
+  margin: 0.8rem 0;
+  padding-left: var(--spacing-lg);
+  position: relative;
+  color: var(--text-info);
+}
+
+.help-list li:before {
+  content: "💡";
+  position: absolute;
+  left: 0;
+  top: 0;
+}

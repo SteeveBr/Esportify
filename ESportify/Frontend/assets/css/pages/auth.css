@@ -1,0 +1,444 @@
+/* === LAYOUT PRINCIPAL FIGMA === */
+.page-content {
+  min-height: 100vh;
+  background: var(--bg-dark);           /* Dark background Figma */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  position: relative;
+}
+
+/* === CONTAINER PRINCIPAL === */
+.auth-container {
+  max-width: 900px;                    
+  width: 100%;
+  display: block;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  background: transparent !important;        
+  background-color: transparent !important; 
+}
+
+/* Au cas où il y aurait d'autres définitions conflictuelles */
+.auth-container,
+.auth-container::before,
+.auth-container::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* === CARD PRINCIPALE FIGMA === */
+.auth-card {
+  background: var(--bg-secondary);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-gaming);
+  border: 1px solid var(--border-primary);
+  position: relative;
+  backdrop-filter: blur(10px);
+  max-width: 850px;                    
+  margin: 0 auto;
+}
+
+/* Supprimer l'ancienne barre colorée */
+.auth-card::before {
+  display: none;
+}
+
+/* === HEADER FIGMA STYLE === */
+.auth-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.auth-header h1 {
+  color: var(--primary);               /* Violet principal Figma */
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-sm);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.auth-header p {
+  color: var(--text-secondary);        /* Gris clair Figma */
+  font-size: 1.1rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* === FORMULAIRE 3 ÉTAPES === */
+.form-steps {
+  position: relative;
+}
+
+.form-step {
+  display: none;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.form-step.active {
+  display: block;
+}
+
+/* === TITRE ÉTAPES FIGMA === */
+.form-step h3 {
+  color: var(--secondary);             /* Rose comme Figma */
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.form-step h3::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: var(--gradient-secondary);
+  border-radius: 2px;
+}
+
+/* === PROGRESS INDICATOR FIGMA === */
+.progress-indicator {
+  background: transparent;             /* Pas de background */
+  padding: var(--spacing-lg) 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xl);
+  border-top: 1px solid var(--border-dark);
+  margin-top: var(--spacing-xl);
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: all var(--transition-normal);
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: var(--bg-tertiary);      /* Gris inactif */
+  color: var(--text-muted);
+  border: 2px solid transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: 1.1rem;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.progress-step.active .step-number {
+  background: var(--primary);          /* Violet actif Figma */
+  color: white;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);      /* Glow effect */
+  transform: scale(1.1);
+}
+
+.progress-step.completed .step-number {
+  background: var(--success);
+  color: white;
+  border-color: var(--success);
+}
+
+.step-label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-normal);
+}
+
+.progress-step.active .step-label {
+  color: var(--primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.progress-step.completed .step-label {
+  color: var(--success);
+}
+
+/* === CONNEXION EXISTANTE === */
+.auth-footer {
+  text-align: center;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-dark);
+}
+
+.auth-footer p {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.auth-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  transition: color var(--transition-fast);
+}
+
+.auth-footer a:hover {
+  color: var(--primary-light);
+  text-decoration: underline;
+}
+
+/* === RÉCAPITULATIF ÉTAPE 3 === */
+.registration-summary {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.registration-summary h4 {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.summary-value {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* === CAPTCHA STYLING === */
+.captcha-container {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-lg) 0;
+}
+
+.g-recaptcha {
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+}
+
+/* === CHECKBOX CUSTOM FIGMA === */
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-md) 0;
+}
+
+.form-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-input);
+  border-radius: var(--border-radius-sm);
+  background: var(--bg-input);
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.form-check input[type="checkbox"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.form-check input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.form-check label {
+  color: var(--text-secondary);
+  cursor: pointer;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.form-check label a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.form-check label a:hover {
+  text-decoration: underline;
+}
+
+/* === AMÉLIORER LE FLEX DES CHAMPS === */
+.form-row {
+  display: flex;
+  gap: var(--spacing-lg);              
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px var(--primary);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary);
+  }
+  100% {
+    box-shadow: 0 0 5px var(--primary);
+  }
+}
+
+.progress-step.active .step-number {
+  animation: glow 2s infinite;
+}
+
+/* === RESPONSIVE AMÉLIORÉ === */
+@media (max-width: 1024px) {
+  .auth-container {
+    max-width: 700px;                  
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-container {
+    max-width: 90%;                    
+  }
+  
+  .auth-card {
+    padding: var(--spacing-lg);
+    max-width: none;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .form-row .form-group {
+    margin-bottom: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    max-width: 95%;
+  }
+  
+  .auth-card {
+    margin: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+}
+
+/* === ERREURS ET ALERTES === */
+.alert {
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--spacing-md);
+  border: 1px solid transparent;
+}
+
+.alert-danger {
+  background: var(--bg-danger);
+  border-color: var(--border-danger);
+  color: var(--text-danger);
+}
+
+.alert-success {
+  background: var(--bg-success);
+  border-color: var(--border-success);
+  color: var(--text-success);
+}
+
+.alert-info {
+  background: var(--bg-info);
+  border-color: var(--border-info);
+  color: var(--text-info);
+}
+
+/* === LOADING STATES === */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+  position: relative;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

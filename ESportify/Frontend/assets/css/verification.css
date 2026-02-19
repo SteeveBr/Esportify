@@ -1,0 +1,215 @@
+/* === PAGE VERIFICATION EMAIL === */
+.verification-waiting {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+}
+
+.verification-result {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+}
+
+/* Icons */
+.email-icon,
+.success-icon,
+.error-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.success-icon {
+    color: #28a745;
+}
+
+.error-icon {
+    color: #dc3545;
+}
+
+/* Steps et instructions */
+.verification-steps {
+    margin: 2rem 0;
+    text-align: left;
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.steps-list {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.steps-list li {
+    margin: 0.8rem 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Section renvoi d'email */
+.resend-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.resend-section p {
+    margin-bottom: 1rem;
+    color: #856404;
+}
+
+/* Section d'aide */
+.help-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #e7f3ff;
+    border: 1px solid #b3d9ff;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.help-section h5 {
+    color: #0056b3;
+    margin-bottom: 1rem;
+}
+
+.help-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.help-list li {
+    margin: 0.8rem 0;
+    padding-left: 2rem;
+    position: relative;
+    color: #004085;
+}
+
+.help-list li:before {
+    content: "💡";
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Message de bienvenue après activation */
+.welcome-message {
+    background: #d4edda;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border: 1px solid #c3e6cb;
+}
+
+.welcome-message h4 {
+    color: #155724;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-message p {
+    color: #155724;
+    margin: 0;
+}
+
+/* Boutons d'actions */
+.action-buttons {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    margin: 0.5rem;
+    min-width: 200px;
+}
+
+/* Auto-redirection */
+.auto-redirect {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+}
+
+.auto-redirect p {
+    margin: 0;
+    color: #6c757d;
+}
+
+#countdown {
+    font-weight: bold;
+    color: #007bff;
+    font-size: 1.1em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .verification-waiting,
+    .verification-result {
+        margin: 1rem;
+        padding: 1rem;
+    }
+    
+    .email-icon,
+    .success-icon,
+    .error-icon {
+        font-size: 3rem;
+    }
+    
+    .btn-large {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+    
+    .verification-steps,
+    .resend-section,
+    .help-section {
+        padding: 1rem;
+    }
+}
+
+/* Animations */
+.verification-waiting .card,
+.verification-result .card {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* États des alertes */
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.alert-info {
+    background-color: #cce7ff;
+    border-color: #b3d9ff;
+    color: #004085;
+}

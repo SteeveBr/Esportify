@@ -1,0 +1,82 @@
+# Configuration E-Sportify - Version développement (CORRIGÉE)
+
+# Activer le module de réécriture
+RewriteEngine On
+
+# Rediriger vers le Frontend par défaut
+DirectoryIndex Frontend/index.php
+
+# Redirection automatique vers Frontend si on accède à la racine
+RewriteCond %{REQUEST_URI} ^/$
+RewriteRule ^(.*)$ Frontend/index.php [L,QSA]
+
+# Permettre l'accès aux fichiers de développement
+<Files "debug.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "test*.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "install.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "quick_test.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Protection des fichiers sensibles
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files ".env.local">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "admin_credentials.txt">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Protection des fichiers SQL
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Bloquer l'accès au dossier database (version .htaccess)
+RewriteRule ^database/ - [F,L]
+
+# Permettre l'accès aux ressources statiques
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Headers de sécurité (version développement)
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Gestion des erreurs pour le développement
+<IfModule mod_php.c>
+    php_flag display_errors on
+    php_value error_reporting "E_ALL"
+</IfModule>
+
+# Permettre l'accès aux fichiers PHP du Frontend
+<Files "*.php">
+    Order allow,deny
+    Allow from all
+</Files>

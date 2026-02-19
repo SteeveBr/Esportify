@@ -1,0 +1,40 @@
+# Fichiers sensibles
+.env
+.env.local
+admin_credentials.txt
+config.php
+
+# Logs
+*.log
+logs/
+
+# Composer
+/vendor/
+
+# Uploads
+uploads/
+images/uploads/
+
+# Uploads utilisateurs
+/uploads/avatars/
+/uploads/tournaments/
+
+# Cache
+cache/
+tmp/
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backup
+*.bak
+*.backup
+*.sql.backup

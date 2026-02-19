@@ -1,0 +1,64 @@
+# Fichiers de configuration sensibles
+.env
+ESportify/.env
+ESportify/Backend/includes/config.php
+ESportify/Backend/includes/config_production.php
+
+# Vendor (si tu utilises Composer)
+vendor/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+error_log
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Uploads utilisateurs (avatars, logos)
+ESportify/Frontend/assets/uploads/*
+!ESportify/Frontend/assets/uploads/.gitkeep
+
+# Cache
+cache/
+*.cache
+
+# Base de données locale (ne pas commit)
+*.sql.backup
+*.sql.temp
+
+# Scripts de test personnel
+test_*.sql
+CLEAN_*.sql
+test_data_*.sql
+
+# Node modules (si tu utilises npm)
+node_modules/
+package-lock.json
+
+# Fichiers de build
+dist/
+build/
+
+ESportify/Doc/Documentation
+
+# Documentation interne (ne pas partager)
+ESportify/Doc/Documentation
+RESUME_RAPIDE.md
+BILAN_PROJET.md
+DOSSIER_PROJET.md
+DOSSIER_PROJET.html
